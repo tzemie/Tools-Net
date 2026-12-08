@@ -1,7 +1,7 @@
-# Loon 进阶配置精简版
+# Loon Advanced Configuration - Lite
 # Date: 2025-10-25 22:07:06
 # Author: https://t.me/iKeLee
-# 更多插件可前往 https://hub.kelee.one 安装
+# Install additional plugins from https://hub.kelee.one
 
 [General]
 ip-mode = v4-only
@@ -90,8 +90,8 @@ IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
 # IP-CIDR, 10.0.0.0/8, DIRECT
 # IP-CIDR, 172.16.0.0/12, DIRECT
 # IP-CIDR, 127.0.0.0/8, DIRECT
-# 配置文件已自带远程GEOIP, cn, DIRECT规则，请勿在此添加
-# 请勿修改远程CN REGION规则的排序甚至删除
+# Remote rules already provide GEOIP, cn, DIRECT; do not add it here.
+# Keep the remote CN REGION rule in its existing position; do not remove it.
 IP-CIDR,28.0.0.1/8,DIRECT
 IP-CIDR,198.18.0.1/16,DIRECT
 IP-CIDR,198.18.0.0/15,DIRECT

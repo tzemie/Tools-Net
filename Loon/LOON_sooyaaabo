@@ -1,18 +1,18 @@
-# Loon 配置文件
-# 日期: 2025-09-06 01:00
-# 作者: sooyaaabo（恩秀）
-# 版本: 3.3.2(877)
-# 主页: https://github.com/sooyaaabo/Loon/blob/main/README.md
-# 插件: https://github.com/sooyaaabo/Loon/main/Plugin
-# 规则: https://github.com/sooyaaabo/Loon/main/Rule
-# App图标库: https://raw.githubusercontent.com/sooyaaabo/Loon/main/Icon/App-Icon.json
-# Flag图标库: https://raw.githubusercontent.com/sooyaaabo/Loon/main/Icon/Flag-Icon.json
-# 参考链接: https://kelee.one/Tool/Loon/Lcf/zh-CN/Loon_Simple_Sample_Configuration_By_iKeLee.lcf
+# Loon Configuration
+# Date: 2025-09-06 01:00
+# Author: sooyaaabo (Enxiu)
+# Version: 3.3.2(877)
+# Homepage: https://github.com/sooyaaabo/Loon/blob/main/README.md
+# Plugins: https://github.com/sooyaaabo/Loon/main/Plugin
+# Rules: https://github.com/sooyaaabo/Loon/main/Rule
+# App icon library: https://raw.githubusercontent.com/sooyaaabo/Loon/main/Icon/App-Icon.json
+# Flag icon library: https://raw.githubusercontent.com/sooyaaabo/Loon/main/Icon/Flag-Icon.json
+# Reference: https://kelee.one/Tool/Loon/Lcf/zh-CN/Loon_Simple_Sample_Configuration_By_iKeLee.lcf
 
 [General]
-# IP查询模式
+# IP lookup mode
 ip-mode = dual
-# TUN IPv6配置
+# TUN IPv6 configuration
 ipv6-vif = auto
 # DNS server
 dns-server = system,223.5.5.5,223.6.6.6,119.29.29.29,114.114.114.114
@@ -22,44 +22,44 @@ doh-server = https://dns.alidns.com/dns-query,https://doh.pub/dns-query
 doh3-server = h3://dns.alidns.com/dns-query
 # DoQ server
 doq-server = quic://dns.alidns.com:853
-# Wi-Fi共享开启时http服务的端口
+# HTTP service port when Wi-Fi sharing is enabled
 wifi-access-http-port = 6154
-# Wi-Fi共享开启时socks5服务的端口
+# SOCKS5 service port when Wi-Fi sharing is enabled
 wifi-access-socks5-port = 6153
-# 是否允许Wi-Fi下共享网络
+# Allow network sharing over Wi-Fi
 allow-wifi-access = false
-# 是否开启对局域网中其他设备的请求进行MITM
+# Enable MITM for requests from other LAN devices
 mitm-on-wifi-access = false
-# 节点测速时的超时秒数
+# Node latency test timeout in seconds
 test-timeout = 3
-# 网络接口
+# Network interface
 interface-mode = auto
-# 域名拦截行为
+# Domain blocking behavior
 domain-reject-mode = DNS
-# DNS拦截方式
+# DNS blocking mode
 dns-reject-mode = LoopbackIP
-# SNI辅助规则匹配
+# Use SNI to assist rule matching
 sni-sniffing = true
-# 直连时丢弃STUN
+# Drop STUN on direct connections
 disable-stun = true
-# UDP回落策略
+# UDP fallback policy
 udp-fallback-mode = REJECT
-# 策略切换时关闭连接
+# Close connections when switching policies
 disconnect-on-policy-change = false
-# 直连测试URL
+# Direct connection test URL
 internet-test-url = http://connectivitycheck.platform.hicloud.com/generate_204
-# 节点测试URL
+# Node test URL
 proxy-test-url = http://www.google.com/blank.html
 # proxy-test-url = http://www.apple.com/library/test/success.html
-# 资源解析器
+# Resource parser
 resource-parser = https://github.com/sub-store-org/Sub-Store/releases/latest/download/sub-store-parser.loon.min.js
-# GeoIP数据库
+# GeoIP database
 geoip-url = https://raw.githubusercontent.com/sooyaaabo/Loon/main/GeoData/Country-Masaiki.mmdb
-# ASN数据库
+# ASN database
 ipasn-url = https://raw.githubusercontent.com/sooyaaabo/Loon/main/GeoData/GeoLite2-ASN-P3TERX.mmdb
-# 绕过代理
+# Bypass proxy
 skip-proxy = 192.168.0.0/16,10.0.0.0/8,172.16.0.0/12,localhost,*.local,e.crashlynatics.com
-# 绕过路由
+# Bypass routing
 bypass-tun = 10.0.0.0/8,100.64.0.0/10,127.0.0.0/8,169.254.0.0/16,172.16.0.0/12,192.0.0.0/24,192.0.2.0/24,192.88.99.0/24,192.168.0.0/16,198.51.100.0/24,203.0.113.0/24,224.0.0.0/4,255.255.255.255/32
 
 [Proxy]
@@ -82,10 +82,10 @@ Sub-UK = NameRegex, FilterKey = "^(?=.*((?i)🇬🇧|英国|伦敦|(\b(UK|GB|GBR
 Sub-RA = NameRegex, FilterKey = "^(?=.*(.*))(?!.*((?i)🇭🇰|🇲🇴|🇹🇼|🇯🇵|🇰🇷|🇸🇬|🇺🇸|🇬🇧|香港|澳门|台湾|日本|川日|东京|大阪|泉日|埼玉|韩国|韓|首尔|新加坡|狮|美国|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|英国|伦敦|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|总计|到期|机场|下次|重置|重新|设置|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|回国|校园|游戏|🎮|(\b(HK|HKG|Hong|Hong Kong|MO|MAC|Oman|Macau|Macao|TW|TWN|Tai|Taiwan|JP|JPN|Japan|KR|KOR|Korea|SG|SGP|Singapore|US|USA|United States|America|UK|GB|GBR|United Kingdom|Britain|USE|USED|TOTAL|EXPIRE|EMAIL|GAME|Panel|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))).*$"
 
 [Proxy Group]
-手动选择 = select,DIRECT,Hong Kong,Macao,Taiwan,Japan,South Korea,Singapore,United States,United Kingdom,Rare Areas,img-url = https://raw.githubusercontent.com/sooyaaabo/Loon/main/Icon/Other-Icon/Select.png
-时延优选 = url-test,Hong Kong,Macao,Taiwan,Japan,South Korea,Singapore,United States,United Kingdom,interval = 60,tolerance = 50,img-url = https://raw.githubusercontent.com/sooyaaabo/Loon/main/Icon/Other-Icon/UrlTest.png
-故障转移 = fallback,Hong Kong,Macao,Taiwan,Japan,South Korea,Singapore,United States,United Kingdom,interval = 60,max-timeout = 2000,img-url = https://raw.githubusercontent.com/sooyaaabo/Loon/main/Icon/Other-Icon/Fallback.png
-负载均衡 = load-balance,Hong Kong,Macao,Taiwan,Japan,South Korea,Singapore,United States,United Kingdom,interval = 60,max-timeout = 2000,algorithm = pcc,img-url = https://raw.githubusercontent.com/sooyaaabo/Loon/main/Icon/Other-Icon/LoadBalance.png
+Manual Select = select,DIRECT,Hong Kong,Macao,Taiwan,Japan,South Korea,Singapore,United States,United Kingdom,Rare Areas,img-url = https://raw.githubusercontent.com/sooyaaabo/Loon/main/Icon/Other-Icon/Select.png
+Auto Select = url-test,Hong Kong,Macao,Taiwan,Japan,South Korea,Singapore,United States,United Kingdom,interval = 60,tolerance = 50,img-url = https://raw.githubusercontent.com/sooyaaabo/Loon/main/Icon/Other-Icon/UrlTest.png
+Failover = fallback,Hong Kong,Macao,Taiwan,Japan,South Korea,Singapore,United States,United Kingdom,interval = 60,max-timeout = 2000,img-url = https://raw.githubusercontent.com/sooyaaabo/Loon/main/Icon/Other-Icon/Fallback.png
+Load Balance = load-balance,Hong Kong,Macao,Taiwan,Japan,South Korea,Singapore,United States,United Kingdom,interval = 60,max-timeout = 2000,algorithm = pcc,img-url = https://raw.githubusercontent.com/sooyaaabo/Loon/main/Icon/Other-Icon/LoadBalance.png
 Local = url-test,Local-ALL,interval = 60,tolerance = 60,img-url = https://raw.githubusercontent.com/sooyaaabo/Loon/main/Icon/App-Icon/QuantumultX-03.png
 Global = select,Sub-ALL,img-url = https://raw.githubusercontent.com/sooyaaabo/Loon/main/Icon/Flag-Icon/WorldMap.png
 Hong Kong = url-test,Sub-HK,interval = 60,tolerance = 50,img-url = https://raw.githubusercontent.com/sooyaaabo/Loon/main/Icon/Flag-Icon/HongKong.png
@@ -121,7 +121,7 @@ DOMAIN-SUFFIX,manhuaren.com,🇸🇬 Auto
 DOMAIN-SUFFIX,umengcloud.com,🇸🇬 Auto
 DOMAIN-SUFFIX,umeng.com,🇸🇬 Auto
 DOMAIN-SUFFIX,manhuaren.net,🇸🇬 Auto
-FINAL,手动选择
+FINAL,Manual Select
 # Local Rule
 # Type:DOMAIN-SUFFIX,DOMAIN,DOMAIN-KEYWORD,USER-AGENT,URL-REGEX,IP-CIDR,IP-CIDR6,IP-ASN
 # Strategy:DIRECT,Proxy,REJECT
@@ -131,8 +131,8 @@ FINAL,手动选择
 # IP-CIDR, 172.16.0.0/12, DIRECT
 # IP-CIDR, 127.0.0.0/8, DIRECT
 # IP-CIDR6, 2000::/3, DIRECT
-# 请勿在此添加GEOIP, cn, DIRECT
-# 请勿修改CN REGION规则的排序甚至删除
+# Do not add GEOIP, cn, DIRECT here.
+# Keep the CN REGION rule in its existing position; do not remove it.
 
 [Remote Rule]
 https://raw.githubusercontent.com/sooyaaabo/Loon/main/Rule/PCDN.lsr, policy=REJECT, tag=PCDN, enabled=true

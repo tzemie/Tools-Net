@@ -11,21 +11,23 @@
 # Pro_en Edition v2.0.6 by YYDS666 (2026-07-11)
 # Repo: https://github.com/666OS/YYDS | Channel: https://t.me/Pinched666
 # Add your subscription links in proxy-providers, or insert custom nodes under proxies
+# Routing aligned with Loon on 2026-09-15; see ../README.md for defaults and router setup.
+# Apple override: APPLE handles Apple services; only the two app-package CDN hosts use DIRECT.
 
 # Anchors
-x-base-provider: &base-provider {type: http, interval: 86400, proxy: DIRECT, health-check: {enable: true, url: 'https://www.google.com/generate_204', interval: 900}, filter: '^(?!.*(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author))'}
+x-base-provider: &base-provider {type: http, interval: 86400, proxy: DIRECT, health-check: {enable: true, url: 'https://www.google.com/generate_204', interval: 900}, filter: "^(?!.*(\u7FA4|\u9080\u8BF7|\u8FD4\u5229|\u5FAA\u73AF|\u5B98\u7F51|\u5BA2\u670D|\u7F51\u7AD9|\u7F51\u5740|\u83B7\u53D6|\u8BA2\u9605|\u6D41\u91CF|\u5230\u671F|\u673A\u573A|\u4E0B\u6B21|\u7248\u672C|\u5B98\u5740|\u5907\u7528|\u8FC7\u671F|\u5DF2\u7528|\u8054\u7CFB|\u90AE\u7BB1|\u5DE5\u5355|\u8D29\u5356|\u901A\u77E5|\u5012\u5356|\u9632\u6B62|\u56FD\u5185|\u5730\u5740|\u9891\u9053|\u65E0\u6CD5|\u8BF4\u660E|\u4F7F\u7528|\u63D0\u793A|\u7279\u522B|\u8BBF\u95EE|\u652F\u6301|\u6559\u7A0B|\u5173\u6CE8|\u66F4\u65B0|\u4F5C\u8005|\u52A0\u5165|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author))"}
 
 x-url-test:     &url-test     { type: url-test, url: "https://www.gstatic.com/generate_204", interval: 900, empty-fallback: REJECT, include-all: true, hidden: true, tolerance: 50 }
 x-url-test-us:     &url-test-us { type: url-test, url: "https://www.gstatic.com/generate_204", interval: 900, empty-fallback: REJECT, include-all: true, hidden: true, tolerance: 50 }
 x-load-balance: &load-balance { type: load-balance, url: "https://www.gstatic.com/generate_204", interval: 900, empty-fallback: REJECT, include-all: true, hidden: true, strategy: consistent-hashing }
 x-fallback:     &fallback     { type: fallback, url: "https://www.gstatic.com/generate_204", interval: 900, empty-fallback: REJECT }
 
-x-filter-hk:    &filter-hk    "^(?i)(?=.*(香港|港深|深港|沪港|广港|陆港|(?<![a-zA-Z])(hk|hkg)(?![a-zA-Z])|hongkong|hong kong|🇭🇰))(?!.*(排除)).*$"
-x-filter-tw:    &filter-tw    "^(?i)(?=.*(台湾|台北|台中|台南|台东|湾湾|(?<![a-zA-Z])(tw|tpe|khh|tsa)(?![a-zA-Z])|taiwan|taipei|🇹🇼|🇼🇸))(?!.*(排除)).*$"
-x-filter-jp:    &filter-jp    "^(?i)(?=.*(日本|东京|大阪|京都|神奈川|琦玉|(?<![a-zA-Z])(jp|nrt|hnd|kix|cts|fuk)(?![a-zA-Z])|japan|tokyo|🇯🇵))(?!.*(排除)).*$"
-x-filter-sg:    &filter-sg    "^(?i)(?=.*(新加坡|坡县|坡|狮城|(?<![a-zA-Z])(sg|sin|xsp)(?![a-zA-Z])|singapore|🇸🇬))(?!.*(排除)).*$"
-x-filter-kr:    &filter-kr    "^(?i)(?=.*(韩国|韓國|首尔|首爾|南朝鲜|(?<![a-zA-Z])(kr|icn|gmp|pus)(?![a-zA-Z])|korea|seoul|🇰🇷))(?!.*(排除)).*$"
-x-filter-us:    &filter-us    "^(?i)(?=.*(美国|美东|美西|美中|美南|美港|美日|中美|美专|(?<![a-zA-Z])(us|usa|lax|sfo|jfk|sjc)(?![a-zA-Z])|america|united states|🇺🇸))(?!.*(排除)).*$"
+x-filter-hk:    &filter-hk    "^(?i)(?=.*(\u9999\u6E2F|\u6E2F\u6DF1|\u6DF1\u6E2F|\u6CAA\u6E2F|\u5E7F\u6E2F|\u9646\u6E2F|(?<![a-zA-Z])(hk|hkg)(?![a-zA-Z])|hongkong|hong kong|🇭🇰))(?!.*(\u6392\u9664)).*$"
+x-filter-tw:    &filter-tw    "^(?i)(?=.*(\u53F0\u6E7E|\u53F0\u5317|\u53F0\u4E2D|\u53F0\u5357|\u53F0\u4E1C|\u6E7E\u6E7E|(?<![a-zA-Z])(tw|tpe|khh|tsa)(?![a-zA-Z])|taiwan|taipei|🇹🇼|🇼🇸))(?!.*(\u6392\u9664)).*$"
+x-filter-jp:    &filter-jp    "^(?i)(?=.*(\u65E5\u672C|\u4E1C\u4EAC|\u5927\u962A|\u4EAC\u90FD|\u795E\u5948\u5DDD|\u7426\u7389|(?<![a-zA-Z])(jp|nrt|hnd|kix|cts|fuk)(?![a-zA-Z])|japan|tokyo|🇯🇵))(?!.*(\u6392\u9664)).*$"
+x-filter-sg:    &filter-sg    "^(?i)(?=.*(\u65B0\u52A0\u5761|\u5761\u53BF|\u5761|\u72EE\u57CE|(?<![a-zA-Z])(sg|sin|xsp)(?![a-zA-Z])|singapore|🇸🇬))(?!.*(\u6392\u9664)).*$"
+x-filter-kr:    &filter-kr    "^(?i)(?=.*(\u97E9\u56FD|\u97D3\u570B|\u9996\u5C14|\u9996\u723E|\u5357\u671D\u9C9C|(?<![a-zA-Z])(kr|icn|gmp|pus)(?![a-zA-Z])|korea|seoul|🇰🇷))(?!.*(\u6392\u9664)).*$"
+x-filter-us:    &filter-us    "^(?i)(?=.*(\u7F8E\u56FD|\u7F8E\u4E1C|\u7F8E\u897F|\u7F8E\u4E2D|\u7F8E\u5357|\u7F8E\u6E2F|\u7F8E\u65E5|\u4E2D\u7F8E|\u7F8E\u4E13|(?<![a-zA-Z])(us|usa|lax|sfo|jfk|sjc)(?![a-zA-Z])|america|united states|🇺🇸))(?!.*(\u6392\u9664)).*$"
 
 x-oversea:      &oversea      [FALLBACK, MANUAL, HK, TW, JP, SG, KR, US, DIRECT]
 x-direct:       &direct       [DIRECT, FALLBACK, MANUAL, HK, TW, JP, SG, KR, US]
@@ -33,9 +35,12 @@ x-us-first:     &us-first     [US, FALLBACK, MANUAL, HK, TW, JP, SG, KR, DIRECT]
 x-hk-first:     &hk-first     [HK, FALLBACK, MANUAL, TW, JP, SG, KR, US, DIRECT]
 x-sg-first:     &sg-first     [SG, FALLBACK, MANUAL, HK, TW, JP, KR, US, DIRECT]
 x-jp-first:     &jp-first     [JP, FALLBACK, MANUAL, HK, TW, SG, KR, US, DIRECT]
+x-global-first: &global-first [FINAL-PROXY, FALLBACK, MANUAL, HK, TW, JP, SG, KR, US, DIRECT]
+x-sg-auto-first: &sg-auto-first [SG-AUTO, FINAL-PROXY, FALLBACK, MANUAL, HK, TW, JP, SG, KR, US, DIRECT]
 
 x-rule-set-domain: &rule-set-domain { type: http, behavior: domain, format: mrs, interval: 86400 }
 x-rule-set-ipcidr: &rule-set-ipcidr { type: http, behavior: ipcidr, format: mrs, interval: 86400 }
+x-rule-set-classical: &rule-set-classical { type: http, behavior: classical, format: text, interval: 86400 }
 
 proxy-providers:
 
@@ -107,29 +112,40 @@ dns:
 proxy-groups:
   # routing
   - { name: GUARD,     type: select, proxies: [REJECT-DROP, REJECT, DIRECT], icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Reject.png }
-  - { name: SPEEDTEST, type: select, proxies: *oversea, icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Speedtest.png }
+  - { name: SPEEDTEST, type: select, proxies: [HK-AUTO, FINAL-PROXY, FALLBACK, MANUAL, HK, TW, JP, SG, KR, US, DIRECT], icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Speedtest.png }
   - { name: TM,        type: select, proxies: *sg-first, icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Telegram_X.png }
   - { name: SOCIAL,    type: select, proxies: *us-first, icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Twitter.png }
-  - { name: AI,        type: select, proxies: *us-first, icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/AI.png }
+  - { name: AI,        type: select, proxies: [SG-MANUAL, SG-AUTO, US, FALLBACK, MANUAL, HK, TW, JP, SG, KR, DIRECT], icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/AI.png }
   - { name: DEV,       type: select, proxies: *us-first, icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/GitHub.png }
   - { name: EMBY,      type: select, proxies: *us-first, icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Emby.png }
   - { name: STREAMING, type: select, proxies: *us-first, icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Streaming.png }
   - { name: GAMES,     type: select, proxies: *us-first, icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Game.png }
   - { name: CRYPTO,    type: select, proxies: *jp-first, icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Cryptocurrency_3.png }
-  - { name: GOOGLE,    type: select, proxies: *us-first, icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Google_Search.png }
+  - { name: GOOGLE,    type: select, proxies: *global-first, icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Google_Search.png }
   - { name: FACEBOOK,  type: select, proxies: *us-first, icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Facebook.png }
   - { name: MICROSOFT, type: select, proxies: *us-first, icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Microsoft.png }
-  - { name: APPLE,     type: select, proxies: *direct, icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Apple_1.png }
-  - { name: NAS-CLOUD,     type: select, proxies: *jp-first, https://github.com/Koolson/Qure/raw/master/IconSet/Color/Ox.png }
+  - { name: APPLE,     type: select, proxies: [US-AUTO, FINAL-PROXY, APPLE-MANUAL, HK-AUTO, TW-AUTO, JP-AUTO, SG-AUTO, KR-AUTO], icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Apple_1.png }
+  - { name: NAS-CLOUD, type: select, proxies: *jp-first, icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Ox.png }
   - { name: OUTCN,     type: select, proxies: *oversea, icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Global.png }
   - { name: CN,        type: select, proxies: *direct, icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/China.png }
-  - { name: MATCH,     type: select, proxies: *oversea, icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Final.png }
+  - { name: MATCH,     type: select, proxies: *sg-auto-first, icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Final.png }
+
+  # Loon service policies; router groups do not perform phone SSID switching.
+  # Saved dashboard selections take precedence over these initial defaults.
+  - { name: FINAL-PROXY, type: select, proxies: [HK-AUTO, TW-AUTO, JP-AUTO, KR-AUTO, SG-AUTO, US-AUTO] }
+  - { name: TIKTOK, type: select, proxies: *sg-auto-first }
+  - { name: NETFLIX, type: select, proxies: *sg-auto-first }
+  - { name: DISNEY, type: select, proxies: *sg-auto-first }
+  - { name: GITHUB, type: select, proxies: *global-first }
+  - { name: ONEDRIVE, type: select, proxies: *global-first }
   
   # fallback
   - { name: FALLBACK, <<: *fallback, proxies: [US, JP, SG, KR, HK, TW], icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/ULB.png }
 
   # manual
   - { name: MANUAL,    type: select, include-all: true, icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Clubhouse.png }
+  - { name: SG-MANUAL, type: select, include-all: true, filter: *filter-sg, empty-fallback: REJECT }
+  - { name: APPLE-MANUAL, type: select, include-all: true, empty-fallback: REJECT }
   
   # region
   - { name: HK,      type: select, include-all: true, filter: *filter-hk, proxies: [HK-AUTO, HK-BALANCE], icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Hong_Kong.png }
@@ -156,25 +172,35 @@ proxy-groups:
   - { name: US-BALANCE,   <<: *load-balance, filter: *filter-us, icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Round_Robin_1.png }
 
 rules:
-# Alibaba
-  - DOMAIN-SUFFIX,alimama.com,DIRECT
-  - DOMAIN-SUFFIX,taobao.com,DIRECT
-  - DOMAIN-SUFFIX,tmall.com,DIRECT
-  - DOMAIN-SUFFIX,alibaba.com,DIRECT
-  - DOMAIN-SUFFIX,alicdn.com,DIRECT
-  - DOMAIN-SUFFIX,alipay.com,DIRECT
-  - DOMAIN-SUFFIX,alipayobjects.com,DIRECT
-  - DOMAIN-SUFFIX,mmstat.com,DIRECT
+  # Explicit Loon overrides. Domain exceptions precede the shared DIRECT list.
+  - DOMAIN,msmp.abchina.com.cn,REJECT
+  - DOMAIN-SUFFIX,tailscale.com,FINAL-PROXY
+  - DOMAIN-SUFFIX,ts.net,FINAL-PROXY
+  - DOMAIN-SUFFIX,tailscale.io,FINAL-PROXY
 
-  # Futu / 富途 / moomoo
-  - DOMAIN-SUFFIX,futunn.com,DIRECT
-  - DOMAIN-SUFFIX,futu5.com,DIRECT
-  - DOMAIN-SUFFIX,futuhk.com,DIRECT
-  - DOMAIN-SUFFIX,futusg.com,DIRECT
-  - DOMAIN-SUFFIX,futuau.com,DIRECT
-  - DOMAIN-SUFFIX,futusecurities.com,DIRECT
-  - DOMAIN-SUFFIX,moomoo.com,DIRECT
-  - DOMAIN-SUFFIX,moomoo.io,DIRECT
+  # Router-local addresses stay local, including any local content cache.
+  - RULE-SET,Private,DIRECT
+  - RULE-SET,PrivateIP,DIRECT,no-resolve
+  - IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+
+  # Only app-package CDN hosts bypass APPLE. Exact matches; not all iTunes/mzstatic.
+  # Source: https://suconfig.apple.com/resource/registration/v1/config.plist
+  - DOMAIN,iosapps.itunes.apple.com,DIRECT
+  - DOMAIN,osxapps.itunes.apple.com,DIRECT
+
+  # Apple must precede shared podcast, advertising, AI, streaming and China rules.
+  - RULE-SET,AppleIntelligence,APPLE
+  - RULE-SET,Apple,APPLE
+  # Apple-owned address ranges, for connections already carrying a real destination IP.
+  # Source: https://support.apple.com/en-us/101555
+  - IP-CIDR,17.0.0.0/8,APPLE,no-resolve
+  - IP-CIDR6,2403:300::/32,APPLE,no-resolve
+  - IP-CIDR6,2620:149::/32,APPLE,no-resolve
+  - IP-CIDR6,2a01:b740::/32,APPLE,no-resolve
+
+  # Same public lists as Loon; no duplicate Alibaba/Futu copy to maintain.
+  - RULE-SET,TzemieProxy,FINAL-PROXY
+  - RULE-SET,TzemieDirect,DIRECT
 
   # CLAUDE/Anthropic
   - DOMAIN-SUFFIX,claude.ai,AI
@@ -199,18 +225,27 @@ rules:
   # IDrive
   - DOMAIN-SUFFIX,idrive.com,NAS-CLOUD
   - DOMAIN-SUFFIX,idrivee2.com,NAS-CLOUD
-  - DOMAIN-KEYWORD,idrivee2,NAS-CLOUD  
+  - DOMAIN-KEYWORD,idrivee2,NAS-CLOUD
+
   # guard
   - RULE-SET,Tracking,GUARD
   - RULE-SET,Advertising,GUARD
-  
-  # local
-  - RULE-SET,Private,DIRECT
-  - RULE-SET,PrivateIP,DIRECT,no-resolve
 
-  # speedtest
+  # Service exceptions before broad AI/Dev/Streaming/Microsoft/Apple categories.
+  # Kelee source bodies were unavailable; see README for the coverage boundary.
+  - RULE-SET,TikTok,TIKTOK
+  - RULE-SET,AI,AI
+  - RULE-SET,AIIP,AI,no-resolve
   - RULE-SET,Speedtest,SPEEDTEST
+  - RULE-SET,Netflix,NETFLIX
+  - RULE-SET,NetflixIP,NETFLIX,no-resolve
+  - RULE-SET,GitHub,GITHUB
+  - RULE-SET,Disney,DISNEY
+  - RULE-SET,Google,GOOGLE
+  - RULE-SET,GoogleIP,GOOGLE,no-resolve
+  - RULE-SET,OneDrive,ONEDRIVE
 
+  # Router-specific categories retained from the original configuration.
   # tm
   - RULE-SET,TM,TM
   - RULE-SET,Telegram,TM
@@ -219,10 +254,6 @@ rules:
   # social
   - RULE-SET,SocialMedia,SOCIAL
   - RULE-SET,SocialMediaIP,SOCIAL,no-resolve
-
-  # ai
-  - RULE-SET,AI,AI
-  - RULE-SET,AIIP,AI,no-resolve
 
   # dev
   - RULE-SET,Dev,DEV
@@ -233,18 +264,15 @@ rules:
   - RULE-SET,Streaming,STREAMING
   - RULE-SET,StreamingIP,STREAMING,no-resolve
 
-  #games
+  # games
   - RULE-SET,Games,GAMES
 
   # crypto
   - RULE-SET,Crypto,CRYPTO
 
   # platform
-  - RULE-SET,Google,GOOGLE
-  - RULE-SET,GoogleIP,GOOGLE,no-resolve
   - RULE-SET,Microsoft,MICROSOFT
   - RULE-SET,Facebook,FACEBOOK
-  - RULE-SET,Apple,APPLE
 
   # outcn
   - RULE-SET,Proxy,OUTCN
@@ -258,6 +286,13 @@ rules:
   - MATCH,MATCH
 
 rule-providers:
+  # Shared public lists and service-specific sources; coverage notes in ../README.md.
+  TzemieProxy:    { <<: *rule-set-classical, url: https://raw.githubusercontent.com/tzemie/Tool/refs/heads/main/Loon/Rules/Extra_Proxy.list }
+  TzemieDirect:   { <<: *rule-set-classical, url: https://raw.githubusercontent.com/tzemie/Tool/refs/heads/main/Loon/Rules/Direct.list }
+  AppleIntelligence: { <<: *rule-set-classical, url: https://raw.githubusercontent.com/ddgksf2013/Filter/refs/heads/master/AppleIntelligence.list }
+  TikTok:         { <<: *rule-set-domain, url: https://raw.githubusercontent.com/666OS/rules/release/mihomo/domain/TikTok.mrs }
+  GitHub:         { <<: *rule-set-domain, url: https://raw.githubusercontent.com/666OS/rules/release/mihomo/domain/GitHub.mrs }
+  OneDrive:       { <<: *rule-set-domain, url: https://raw.githubusercontent.com/666OS/rules/release/mihomo/domain/OneDrive.mrs }
   Tracking:       { <<: *rule-set-domain, url: https://github.com/666OS/rules/raw/release/mihomo/domain/Tracking.mrs }
   Advertising:    { <<: *rule-set-domain, url: https://github.com/666OS/rules/raw/release/mihomo/domain/Advertising.mrs } 
   Private:        { <<: *rule-set-domain, url: https://github.com/666OS/rules/raw/release/mihomo/domain/Private.mrs }

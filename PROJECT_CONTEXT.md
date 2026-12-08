@@ -1,54 +1,70 @@
-# 项目上下文
+# Project Context
 
-更新时间：2026-09-15
+Updated: 2026-09-15
 
-## 用途与正式资料源
+## Purpose and canonical source
 
-- 仓库：[tzemie/Tool](https://github.com/tzemie/Tool)，正式共享分支：`main`。
-- 维护可公开分享的 VPN 客户端配置、分流规则、工具脚本与使用说明。
-- 本地工作目录的根目录对应仓库根目录；具体本机路径留在本地环境中。
-- 仓库当前为公开状态，私人连接信息与个人上下文不进入此文档。
+- Repository: [tzemie/Tool](https://github.com/tzemie/Tool). Canonical shared branch: `main`.
+- Maintain VPN client configurations, routing rules, utility scripts, and documentation suitable for public sharing.
+- The local working directory maps directly to the repository root. Keep the specific machine path in the local environment.
+- The repository is public. Private connection details and personal context do not belong in this document.
 
-## 文件索引
+## File index
 
-| 路径 | 用途 |
+| Path | Purpose |
 | --- | --- |
-| `AGENTS.md` | 维护规则，修改前先读取 |
-| `PROJECT_CONTEXT.md` | 已确认决定、实施状态和后续工作 |
-| `CHATGPT_PROJECT_INSTRUCTIONS.md` | 可复制到 ChatGPT 项目指令的引导文本 |
-| `Loon/` | 现有 Loon 配置与 `Rules/` 分流规则 |
-| `Quantumultx/` | 现有 Quantumult X 配置 |
+| `AGENTS.md` | Maintenance instructions; read before editing |
+| `PROJECT_CONTEXT.md` | Confirmed decisions, implementation status, and next steps |
+| `CHATGPT_PROJECT_INSTRUCTIONS.md` | Instructions that can be copied into the ChatGPT project |
+| `Loon/` | Loon configurations and routing lists under `Rules/` |
+| `Loon/REVIEW.md` | Review of custom rules, local rewrites, and remote plugin declarations |
+| `ClashForMihomo/` | Router-oriented Mihomo configuration; policy mapping and verification limits are in its `README.md` |
+| `Quantumultx/` | Quantumult X configurations |
 
-## 已确认决定
+## Confirmed decisions
 
-- 使用现有 `tzemie/Tool` 仓库共享规则、脚本和适合公开的讨论结论。
-- 保留现有客户端目录和公开文件路径；新增工具按其用途单独组织。
-- 维护约定集中在 `AGENTS.md`；ChatGPT 项目指令引用规则来源，避免再维护一整份重复规则。
-- 每次形成有用结论后，将已确认内容整理到此文档；脚本变更在本地实施并完成相应检查。
-- 同步采用显式读取、Git 提交和推送。两端产生不同修改时先比较和合并。
+- Use the existing `tzemie/Tool` repository to share rules, scripts, and discussion conclusions suitable for public access.
+- Keep all maintained file documentation, comments, instructions, and locally defined display labels in English, including `AGENTS.md`. Preserve functional literals and external identifiers when translating them would change behavior.
+- Preserve existing client directory names and public paths. Organize new tools by purpose.
+- Keep maintenance conventions in `AGENTS.md`. ChatGPT project instructions should point to that source instead of maintaining a duplicate rule set.
+- Record useful confirmed conclusions here after discussions and perform relevant checks when implementing changes locally.
+- Synchronize through explicit reads, Git commits, and pushes. Compare and reconcile changes made on both sides before publishing.
 
-## 当前状态与验证边界
+## Setup status and verification limits
 
-- 已核验仓库存在，默认分支为 `main`，当前可见性为公开。
-- 本地工作目录已获取仓库现有 8 个文件，并关联 `origin/main`。
-- 已准备维护规则、上下文、ChatGPT 项目指令文本和 Git 忽略规则。
-- 本次接入保留原有配置与规则内容；没有对其连接效果、客户端兼容性或全部敏感信息作出验证结论。
-- 文档的最新远端版本以实际成功推送的提交为准；本文件不作为 ChatGPT 项目已连接或已配置的证明。
-- 本流程不提供后台实时同步，也不会自动把聊天记录转成仓库文件。
+- The repository was verified to exist, with `main` as its default branch and public visibility.
+- Initial setup retrieved the repository's eight existing files and connected the local working directory to `origin/main`.
+- Maintenance instructions, project context, ChatGPT project instruction text, and Git ignore rules are present.
+- Initial repository setup preserved existing configuration and rule contents; that setup alone did not establish connectivity, client compatibility, or the absence of sensitive content.
+- The current remote version is determined by the last successful push. This file does not prove that the ChatGPT project is connected or configured.
+- This workflow does not provide background real-time synchronization or automatically convert chats into repository files.
 
-## 使用流程
+## Workflow
 
-1. 开始工作时读取 `AGENTS.md`、本文件和相关配置，确认所用分支及版本。
-2. 将讨论中的已确认要求与未决建议分开；只有适合公开的内容进入仓库。
-3. 在本地完成修改和相应检查，更新实施状态与验证结果。
-4. 检查差异和待提交文件，提交并推送；核对远端提交是否一致。
-5. ChatGPT 下次处理相关工作时重新读取仓库文件；使用上传副本时，单独更新副本。
+1. Read `AGENTS.md`, this file, and the relevant configurations; identify the branch and version in use.
+2. Separate confirmed requirements from unresolved recommendations. Only public-safe information belongs in the repository.
+3. Implement changes locally, run appropriate checks, and update implementation and verification status.
+4. Review the diff and selected files, commit and push when appropriate, and check that the remote commit matches.
+5. ChatGPT should reread the repository for later work. Update uploaded copies separately.
 
-## 待办
+## Open tasks
 
-- 在目标 ChatGPT 项目中配置指向本仓库的指令，并从该项目实际读取这些文件以验证可用性。
-- 根据具体需求逐项维护现有客户端配置与工具。
+- Configure repository instructions in the target ChatGPT project and verify access by actually reading the files from that project.
+- Continue maintaining individual client configurations and tools as requested.
 
-## 后续结论记录格式
+## 2026-09-15: Loon and router Mihomo routing
 
-每项结论简要记录：日期、问题、已确认决定、实施状态、验证结果、待办。不要粘贴完整聊天或私人连接信息。
+- Other services use Loon's usual proxy direction as a baseline. Apple routing follows the user's newer Mihomo-specific requirement. The Loon routing behavior remains the reference as reviewed; see `ClashForMihomo/README.md` for groups and sources.
+- Recognized Apple traffic uses the configurable `APPLE` group, initially US automatic, with regional and manual node choices and no DIRECT option. Exact hosts `iosapps.itunes.apple.com` and `osxapps.itunes.apple.com` use DIRECT for app-package delivery. Accounts, store pages, iCloud, Siri/Intelligence, Podcasts, system updates, and other recognized Apple services follow APPLE.
+- Domain routing cannot perfectly separate all content on shared CDNs or cover every future download host. The exception does not make all iTunes, mzstatic, or system-update traffic direct.
+- AI defaults to manual Singapore selection; TikTok, Netflix, Disney, and unmatched traffic default to Singapore automatic; GitHub, Google, and OneDrive follow the main proxy selector; Speedtest defaults to Hong Kong automatic.
+- Both clients reuse the repository's existing custom proxy and direct lists. Mihomo retains NAS policies, advertising rules, other categories, and router integration settings. Phone-specific SSID, MITM, and plugin behavior is not migrated.
+- The Mihomo configuration has 46 groups, 68 rules, and 39 providers. Mihomo v1.19.31 syntax validation passed. Verified rule resources passed 67 representative static cases and checks of 1,814 distinct Apple list entries. The configuration has not been deployed to the router or verified with live connections.
+- All three Loon configurations have empty local Rewrite and Script sections. The analysis baseline, `tzemie.lcf`, declares 36 enabled remote plugins; empty local sections do not imply an absence of runtime rewriting. See `Loon/REVIEW.md`. No plugins were executed.
+- Kelee sources returned HTTP 403 in the review environment. Other service categories use accessible rule sources, without a claim that both clients' domain coverage is identical. Saved selections and node subscriptions are outside this routing alignment.
+- The subsequent English-language pass covers repository prose and local display identifiers. It does not authorize new routing changes, plugin execution, or credential publication.
+- This describes local implementation. Public availability depends on a successful push after the relevant content checks.
+
+## Future conclusion entries
+
+For each entry, record the date, issue, confirmed decision, implementation status, verification, and remaining work. Do not paste complete chats or private connection details.

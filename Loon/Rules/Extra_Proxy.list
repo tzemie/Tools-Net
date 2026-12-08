@@ -3,3 +3,16 @@ DOMAIN-SUFFIX,manhuaren.com
 DOMAIN-SUFFIX,manhuaren.net
 DOMAIN-SUFFIX,mhrimg.com
 DOMAIN-KEYWORD,manhuaren
+
+# Synology
+DOMAIN-SUFFIX,synology.com
+DOMAIN-SUFFIX,synology.me
+DOMAIN-SUFFIX,quickconnect.to
+DOMAIN-SUFFIX,quickconnect.cn
+DOMAIN,cnc.quickconnect.cn
+DOMAIN-SUFFIX,synology.cn
+
+# IDrive
+DOMAIN-SUFFIX,idrive.com
+DOMAIN-SUFFIX,idrivee2.com
+DOMAIN-KEYWORD,idrivee2  
