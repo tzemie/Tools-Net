@@ -1,0 +1,44 @@
+# > 一些比较容易忽视的分流
+host, ad.12306.cn
+host, sdkapp.uve.weibo.com
+host-suffix, gov.hk
+
+# > local
+ip-cidr, 10.0.0.0/8
+ip-cidr, 127.0.0.0/8
+ip-cidr, 172.16.0.0/12
+ip-cidr, 192.168.0.0/16
+ip-cidr, 224.0.0.0/24
+ip-cidr, 182.254.116.0/24
+
+# CN Banking
+host-suffix, 95599.cn
+host-suffix, abchina.com.cn
+host-suffix, bscabank.com
+host-suffix, openaboc.cn
+host-suffix, openaboc.com
+host-suffix, openaboc.com.cn
+host-suffix, icbc.com.cn
+host-suffix, icbc.com
+host-suffix, cmbchina.com
+host-suffix, cmbchina.com.cn
+host-suffix, ccb.com
+host-suffix, ccb.com.cn
+host-suffix, bocomm.com
+host-suffix, bankcomm.com
+host-suffix, psbc.com
+host-suffix, cmbc.com.cn
+host-suffix, ceb.com.cn
+host-suffix, citic.com
+host-suffix, ecitic.com
+host-suffix, spdb.com.cn
+host-suffix, pingan.com
+host-suffix, pingan.com.cn
+
+# > local
+ip-cidr, 10.0.0.0/8
+ip-cidr, 127.0.0.0/8
+ip-cidr, 172.16.0.0/12
+ip-cidr, 192.168.0.0/16
+ip-cidr, 224.0.0.0/24
+ip-cidr, 182.254.116.0/24
