@@ -70,6 +70,12 @@
 - 验证结果：提交前已检查差异并扫描全仓库，确认不再含证书内容；客户端加载未测试。
 - 待办：使用这些配置的设备在客户端内重新生成并信任证书。
 
+### 2026-12-08 Quantumult X ad-blocking subscription overlap
+
+- The published AWAvenue Quantumult X list had 997 active entries. AdvertisingLite covered 421 of them after normalizing rule-type aliases and checking exact, suffix, keyword, and IP network matches. [AWAvenue](https://github.com/TG-Twilight/AWAvenue-Ads-Rule/blob/b70d71b65b83e0c152641bb6bb4dcf5375e286b7/Filters/AWAvenue-Ads-Rule-QuantumultX.list) · [AdvertisingLite](https://github.com/blackmatrix7/ios_rule_script/blob/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/QuantumultX/AdvertisingLite/AdvertisingLite.list)
+- Blackmatrix7 documents AdvertisingLite as part of its full Advertising list and recommends using each list on its own. [Advertising documentation](https://github.com/blackmatrix7/ios_rule_script/blob/master/rule/QuantumultX/Advertising/README.md#子规则排除规则)
+- StartUpAds shares specific URL matches with the Baidu Maps, Baidu Netdisk, and Goofish rewrites. The specialist rewrites also define distinct URL matches. Verification used upstream files and static rule comparison. Client behavior remains unverified. [StartUpAds](https://ddgksf2013.top/rewrite/StartUpAds.conf) · [Baidu Maps](https://ddgksf2013.top/scripts/bdmap.ads.js) · [Baidu Netdisk](https://ddgksf2013.top/scripts/bdpan.ads.js) · [Goofish](https://github.com/ddgksf2013/Rewrite/blob/master/AdBlock/GoofishAds.conf)
+
 ## 后续结论记录格式
 
 每项结论简要记录：日期、问题、已确认决定、实施状态、验证结果、待办。不要粘贴完整聊天或私人连接信息。
